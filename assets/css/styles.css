@@ -1,0 +1,133 @@
+:root{
+  --bg:#0b0f1a;
+  --panel:#0f1424;
+  --card:#131a2e;
+  --border:#1e2540;
+  --text:#e8ecff;
+  --muted:#aab3d7;
+  --accent:#8b7bff;
+  --accent-2:#00d4ff;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 20% -20%,#12203a 0%,transparent 60%),
+              radial-gradient(1200px 800px at 120% 0%,#0b1b33 0%,transparent 60%),
+              var(--bg);
+  overflow-x:hidden;
+}
+
+/* Fancy background grid */
+.bg-grid::before{
+  content:"";
+  position:fixed; inset:0;
+  background:
+    linear-gradient(transparent 0 31px, rgba(255,255,255,.05) 31px 32px) 0 0 / 40px 40px,
+    linear-gradient(90deg, transparent 0 31px, rgba(255,255,255,.05) 31px 32px) 0 0 / 40px 40px;
+  mask:radial-gradient(1000px 800px at 50% -10%, #000 30%, transparent 80%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Header */
+.header{position:sticky;top:0;z-index:10;background:rgba(11,15,28,.65);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--border)}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.header-inner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg, var(--accent), var(--accent-2));box-shadow:0 10px 30px rgba(139,123,255,.35)}
+h1{margin:0;font-size:22px;letter-spacing:.3px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.input{
+  background:var(--panel); color:var(--text); border:1px solid var(--border);
+  padding:10px 12px;border-radius:12px; min-width:280px; outline:0;
+  transition:border .2s ease, box-shadow .2s ease, transform .1s ease;
+}
+.input:focus{border-color:var(--accent); box-shadow:0 0 0 4px rgba(139,123,255,.12); transform:translateY(-1px)}
+.servings{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.servings input{width:72px;text-align:center;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:8px;border-radius:10px}
+.btn{
+  border:1px solid var(--border); background:linear-gradient(180deg,#171e38,#0f1424);color:var(--text);
+  padding:10px 14px;border-radius:12px;cursor:pointer;
+  transition:transform .12s ease, box-shadow .2s ease, border .2s ease;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.35); border-color:#2a355d}
+
+/* Grid & Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{
+  position:relative; background:linear-gradient(180deg,var(--card),#0f1424);
+  border:1px solid var(--border); border-radius:18px; padding:14px; overflow:hidden;
+  transform:translateY(4px) scale(.98); opacity:0;
+  transition:transform .25s ease, box-shadow .25s ease, opacity .45s ease;
+}
+.card.show{opacity:1; transform:translateY(0) scale(1)}
+.card:hover{box-shadow:0 14px 30px rgba(0,0,0,.4); transform:translateY(-2px) scale(1.01)}
+.card::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(600px 180px at var(--mx,50%) var(--my,30%), rgba(139,123,255,.18), transparent 45%);
+  transition: opacity .2s ease; opacity:0;
+}
+.card:hover::after{opacity:1}
+
+.thumb{
+  height:140px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;
+  background:linear-gradient(135deg,#1a2442,#0e152a);
+  border:1px solid #233055;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px;filter:saturate(1.1) contrast(1.02)}
+.title{font-weight:700;margin:2px 0 6px}
+.meta{display:flex;gap:10px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.badge{padding:4px 8px;border:1px solid #2a355d;border-radius:999px;background:#10162a}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn-min{
+  flex:1;border:1px solid #2a355d;background:#111831;color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer;
+  transition:transform .12s ease, background .2s ease, border .2s ease;
+}
+.btn-min:hover{transform:translateY(-1px); background:#0e162d; border-color:#3a4770}
+.fav{position:absolute; top:10px; right:10px; background:#0f1424; border:1px solid #2a355d;border-radius:999px;padding:6px 10px;cursor:pointer}
+.fav.active{border-color:#ffcc4d; box-shadow:0 0 0 3px #ffcc4d22}
+.fav span{filter:drop-shadow(0 2px 6px rgba(255,204,77,.35))}
+
+/* Footer & status */
+.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.status{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+
+/* Modal */
+.modal{border:none;background:rgba(7,10,20,.6);backdrop-filter:blur(10px);padding:0}
+.modal[open]{animation:fadeIn .15s ease both}
+.modal-card{
+  width:min(720px,92vw); background:linear-gradient(180deg,var(--panel),#0e1426);
+  border:1px solid var(--border); border-radius:22px; margin:auto; padding:16px 16px 18px; position:relative;
+  animation:pop .2s ease both;
+}
+.close{position:absolute;top:10px;right:10px;border:1px solid #2a355d;background:#0f1424;color:var(--text);border-radius:12px;padding:6px 10px;cursor:pointer}
+.modal h3{margin:6px 0 4px}
+.ing{margin:10px 0 0;padding:0 0 0 18px}
+.step{margin:6px 0;color:#d4daf9}
+.time{color:var(--muted);font-size:13px}
+
+/* Spinner */
+.spinner{position:fixed;inset:0;display:grid;place-items:center;background:rgba(7,10,20,.26);backdrop-filter:blur(2px)}
+.spinner::after{
+  content:""; width:42px;height:42px;border-radius:999px;border:4px solid #2a355d;border-top-color:var(--accent);animation:spin .9s linear infinite;
+}
+.hidden{display:none}
+
+/* Animations */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(6px) scale(.98);opacity:.6}to{transform:translateY(0) scale(1);opacity:1}}
+
+@media (max-width:840px){
+  .controls{width:100%}
+  .input{flex:1;min-width:180px}
+}

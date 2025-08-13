@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "title": "Pasta cremosa de ajo y limón",
+    "time": 15,
+    "baseServings": 2,
+    "tags": ["pasta", "rápida", "vegetariana"],
+    "image": "https://delination.com/wp-content/uploads/2023/05/Pasta-en-crema-de-ajo-y-limon-850x550.png",
+    "ingredients": [
+      {"name":"pasta corta","qty":200,"unit":"g"},
+      {"name":"mantequilla","qty":20,"unit":"g"},
+      {"name":"ajo picado","qty":2,"unit":"dientes"},
+      {"name":"crema","qty":120,"unit":"ml"},
+      {"name":"limón (zumo)","qty":0.5,"unit":"u"},
+      {"name":"queso parmesano","qty":30,"unit":"g"},
+      {"name":"sal y pimienta","qty":1,"unit":"c/p"}
+    ],
+    "steps": [
+      "Cocer la pasta al dente.",
+      "Saltear el ajo en mantequilla 30 s.",
+      "Añadir crema y zumo de limón; reducir 2 min.",
+      "Mezclar con la pasta y parmesano. Ajustar sal y pimienta."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Tacos exprés de pollo",
+    "time": 20,
+    "baseServings": 3,
+    "tags": ["pollo", "tacos", "rápida"],
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-5_rSoTnY7aDb9UXRv0IinnJKfQ-BnlFw6g&s",
+    "ingredients": [
+      {"name":"pechuga de pollo deshebrada","qty":300,"unit":"g"},
+      {"name":"tortillas","qty":9,"unit":"u"},
+      {"name":"cebolla","qty":0.25,"unit":"u"},
+      {"name":"cilantro","qty":10,"unit":"g"},
+      {"name":"limón","qty":1,"unit":"u"},
+      {"name":"salsa","qty":80,"unit":"ml"},
+      {"name":"sal","qty":1,"unit":"c/p"}
+    ],
+    "steps": [
+      "Calentar el pollo en sartén con una pizca de sal.",
+      "Calentar tortillas.",
+      "Servir con cebolla, cilantro y salsa. Terminar con limón."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Avena fría con frutos rojos",
+    "time": 5,
+    "baseServings": 1,
+    "tags": ["desayuno", "saludable", "sin-cocción"],
+    "image": "https://granvita.com/wp-content/uploads/2023/07/bowl-de-avena-con-fruta-y-yoghurt.jpg",
+    "ingredients": [
+      {"name":"avena","qty":50,"unit":"g"},
+      {"name":"yogur natural","qty":120,"unit":"g"},
+      {"name":"leche","qty":80,"unit":"ml"},
+      {"name":"miel","qty":1,"unit":"cda"},
+      {"name":"frutos rojos","qty":80,"unit":"g"}
+    ],
+    "steps": [
+      "Mezclar avena, yogur, leche y miel.",
+      "Refrigerar 10 min (o durante la noche).",
+      "Servir con frutos rojos."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Quesadillas doradas de champiñón",
+    "time": 12,
+    "baseServings": 2,
+    "tags": ["rápida", "vegetariana"],
+    "image": "https://i.ytimg.com/vi/m31LKaEyP4M/maxresdefault.jpg",
+    "ingredients": [
+      {"name":"tortillas de maíz","qty":6,"unit":"u"},
+      {"name":"champiñón rebanado","qty":200,"unit":"g"},
+      {"name":"queso Oaxaca","qty":120,"unit":"g"},
+      {"name":"aceite","qty":1,"unit":"cda"},
+      {"name":"sal","qty":1,"unit":"c/p"}
+    ],
+    "steps": [
+      "Saltear el champiñón con sal 3–4 min.",
+      "Armar quesadillas con queso y champiñón.",
+      "Dorar en poco aceite hasta crujientes."
+    ]
+  }
+]
